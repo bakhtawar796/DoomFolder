@@ -23,21 +23,20 @@ This phase includes:
 - os
 - pathlib
 - 
-- ## Phase 2
+## Phase 2
 This phase includes:
 
-- Created a custom `FileData` class using Object-Oriented Programming.
+- Created a custom `FileData` class using Object-Oriented Programming (OOP).
 - Implemented recursive folder scanning using `pathlib`.
 - Accepted a target folder path from the terminal.
 - Validated that the folder exists before scanning.
 - Collected the following information for each file:
   - File Name
   - File Extension
-  - File Size (bytes)
+  - File Size (in bytes)
   - File Path
   - Created Time
   - Modified Time
-- Ignored `.git` and `__pycache__` folders during scanning.
 
 ### Files
 - models/file_data.py
