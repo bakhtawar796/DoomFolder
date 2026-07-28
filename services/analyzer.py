@@ -1,6 +1,11 @@
 from pathlib import Path
 from datetime import datetime
-from config import LARGE_FILE_MB, OLD_FILE_DAYS
+from config import (
+    LARGE_FILE_MB,
+    OLD_FILE_DAYS,
+    SCREENSHOT_KEYWORDS,
+    ZIP_EXTENSIONS,
+)
 
 
 def analyze_files(files):
@@ -14,29 +19,34 @@ def analyze_files(files):
 
     for file in files:
 
-        
+        # Large Files
         if file.size >= LARGE_FILE_MB * 1024 * 1024:
             large_files.append(file)
 
-        
+        # Old Files
         age = (current_time - file.modified_time).days
         if age >= OLD_FILE_DAYS:
             old_files.append(file)
 
-        
-        if "screenshot" in file.name.lower():
+        # Screenshot Files
+        if any(
+            keyword.lower() in file.name.lower()
+            for keyword in SCREENSHOT_KEYWORDS
+        ):
             screenshots.append(file)
 
-        
-        if file.extension.lower() == ".zip":
+        # Archive / ZIP Files
+        if file.extension.lower() in ZIP_EXTENSIONS:
             zip_files.append(file)
 
-        
-        key = (file.name, file.size)
+        # Duplicate Detection (Name + Size)
+        key = (file.name.lower(), file.size)
         duplicates.setdefault(key, []).append(file)
 
     duplicate_files = [
-        group for group in duplicates.values() if len(group) > 1
+        group
+        for group in duplicates.values()
+        if len(group) > 1
     ]
 
     return {
@@ -49,11 +59,10 @@ def analyze_files(files):
 
 
 def find_empty_folders(folder_path):
-    empty = []
+    empty_folders = []
 
     for folder in Path(folder_path).rglob("*"):
-        if folder.is_dir():
-            if not any(folder.iterdir()):
-                empty.append(folder)
+        if folder.is_dir() and not any(folder.iterdir()):
+            empty_folders.append(folder)
 
-    return empty
+    return empty_folders
