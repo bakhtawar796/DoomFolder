@@ -6,4 +6,3 @@ print("Current Folder:")
 print(os.getcwd())
 
 folder = Path(".")
-print(folder)
