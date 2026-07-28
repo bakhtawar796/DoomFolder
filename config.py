@@ -1,9 +1,13 @@
-import os
-from pathlib import Path
+LARGE_FILE_MB = 100
+OLD_FILE_DAYS = 365
 
-print("Environment Ready!")
-print("Current Folder:")
-print(os.getcwd())
+SCREENSHOT_KEYWORDS = [
+    "Screenshot",
+    "Screen Shot"
+]
 
-folder = Path(".")
-print(folder)
+ZIP_EXTENSIONS = [
+    ".zip",
+    ".rar",
+    ".7z"
+]
