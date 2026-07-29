@@ -47,3 +47,23 @@ This phase includes:
 - pathlib
 - datetime
 - Object-Oriented Programming (OOP)
+
+## Phase 3
+
+This phase includes:
+
+- Implemented file categorization for Large Files, Old Files, Screenshot Files, and ZIP Files.
+- Added duplicate file detection using file name and size.
+- Implemented empty folder detection.
+- Organized the analysis logic in a separate analyzer module.
+
+### Files
+
+- services/analyzer.py
+
+### Technologies
+
+- Python
+- pathlib
+- datetime
+- Object-Oriented Programming (OOP)
