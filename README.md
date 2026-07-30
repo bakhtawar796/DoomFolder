@@ -67,3 +67,6 @@ This phase includes:
 - pathlib
 - datetime
 - Object-Oriented Programming (OOP)
+  
+## Note
+During development, I accidentally swapped the contents of `config.py` and `main.py`. After identifying the issue, I corrected both files and updated the repository. The current version contains the correct code in the correct files.
