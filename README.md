@@ -14,15 +14,15 @@ This phase includes:
 - Configuration file with storage threshold constants
 - Python environment verification using os and pathlib
 
-## Files
+### Files
 - config.py
 - main.py
 
-## Technologies
+### Technologies
 - Python
 - os
 - pathlib
-- 
+ 
 ## Phase 2
 This phase includes:
 
@@ -68,5 +68,28 @@ This phase includes:
 - datetime
 - Object-Oriented Programming (OOP)
   
+
+## Phase 4
+
+This phase includes:
+
+- Built a simple Command-Line Interface (CLI) menu for user navigation.
+- Created a Storage Summary Dashboard using mock statistics.
+- Added warning messages for empty folders and large storage usage.
+- Implemented file sorting options by Name, Size, and Date.
+- Connected menu options with mock category views.
+
+### Files
+
+- ui/menu.py
+
+### Technologies
+
+- Python
+- Functions
+- Lists
+- Dictionaries
+- CLI (Command-Line Interface)
+
 ## Note
 During development, I accidentally swapped the contents of `config.py` and `main.py`. After identifying the issue, I corrected both files and updated the repository. The current version contains the correct code in the correct files.
