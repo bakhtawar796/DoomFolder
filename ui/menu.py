@@ -1,57 +1,62 @@
-def show_dashboard():
+from services.scanner import scan_folder
+from services.analyzer import analyze_files, find_empty_folders
+
+
+def show_list(title, items):
     print("\n" + "=" * 40)
-    print("      STORAGE SUMMARY")
-    print("=" * 40)
-    print("Total Files      : 25")
-    print("Folders Scanned  : 8")
-    print("Total Space Used : 154320 Bytes")
+    print(title)
     print("=" * 40)
 
+    if not items:
+        print("No files found.")
+        return
 
-def show_warning():
-    print("\n" + "=" * 40)
-    print("WARNING!")
-    print("=" * 40)
-    print("Empty folders detected!")
-    print("Large files may be using too much storage.")
-    print("=" * 40)
+    for file in items:
+        print(file.path)
 
 
-def sort_menu():
-    files = [
-        {"name": "Report.pdf", "size": 500, "date": "2026-07-20"},
-        {"name": "Photo.jpg", "size": 1200, "date": "2026-07-18"},
-        {"name": "Notes.txt", "size": 200, "date": "2026-07-25"},
-    ]
-
-    print("\nSort Files By:")
+def sort_files(files):
+    print("\nSort By:")
     print("1. Name")
     print("2. Size")
     print("3. Date")
 
-    choice = input("Enter your choice: ")
+    choice = input("Enter choice: ")
 
     if choice == "1":
-        files.sort(key=lambda x: x["name"])
+        files.sort(key=lambda x: x.name.lower())
+
     elif choice == "2":
-        files.sort(key=lambda x: x["size"])
+        files.sort(key=lambda x: x.size)
+
     elif choice == "3":
-        files.sort(key=lambda x: x["date"])
+        files.sort(key=lambda x: x.modified_time)
+
     else:
-        print("Invalid Choice!")
+        print("Invalid choice!")
         return
 
-    print("\nSorted Files:\n")
-
-    for file in files:
-        print(file)
+    show_list("Sorted Files", files)
 
 
 def main_menu():
+
+    folder_path = input("Enter folder path: ")
+
+    files = scan_folder(folder_path)
+
+    if files is None:
+        print("Invalid folder path!")
+        return
+
+    result = analyze_files(files)
+    empty_folders = find_empty_folders(folder_path)
+
     while True:
-        print("\n" + "=" * 40)
+
+        print("\n" + "=" * 45)
         print("        DOOM FOLDER MENU")
-        print("=" * 40)
+        print("=" * 45)
         print("1. Storage Summary")
         print("2. Large Files")
         print("3. Old Files")
@@ -61,46 +66,65 @@ def main_menu():
         print("7. Empty Folders")
         print("8. Sort Files")
         print("0. Exit")
-        print("=" * 40)
+        print("=" * 45)
 
-        choice = input("Enter your choice: ")
+        choice = input("Enter choice: ")
 
         if choice == "1":
-            show_dashboard()
+
+            total_size = sum(file.size for file in files)
+
+            print("\nStorage Summary")
+            print("-" * 40)
+            print("Total Files:", len(files))
+            print("Folders Scanned:", len(empty_folders))
+            print("Total Space Used:", total_size, "Bytes")
 
         elif choice == "2":
-            print("\nLarge Files feature (Mock Data)")
-            print("- Video.mp4")
-            print("- Backup.zip")
+            show_list("Large Files", result["large_files"])
 
         elif choice == "3":
-            print("\nOld Files feature (Mock Data)")
-            print("- Notes.txt")
+            show_list("Old Files", result["old_files"])
 
         elif choice == "4":
-            print("\nScreenshot Files (Mock Data)")
-            print("- Screenshot_01.png")
+            show_list("Screenshot Files", result["screenshots"])
 
         elif choice == "5":
-            print("\nZIP Files (Mock Data)")
-            print("- Archive.zip")
+            show_list("ZIP Files", result["zip_files"])
 
         elif choice == "6":
-            print("\nDuplicate Files (Mock Data)")
-            print("- Report.pdf (2 copies)")
+
+            print("\nDuplicate Files")
+
+            if not result["duplicates"]:
+                print("No duplicate files found.")
+
+            else:
+                for group in result["duplicates"]:
+                    print("-" * 40)
+                    for file in group:
+                        print(file.path)
 
         elif choice == "7":
-            show_warning()
+
+            print("\nEmpty Folders")
+
+            if not empty_folders:
+                print("No empty folders found.")
+
+            else:
+                for folder in empty_folders:
+                    print(folder)
 
         elif choice == "8":
-            sort_menu()
+            sort_files(files)
 
         elif choice == "0":
-            print("Exiting Program...")
+            print("Goodbye!")
             break
 
         else:
-            print("Invalid Choice! Try Again.")
+            print("Invalid choice!")
 
 
 if __name__ == "__main__":

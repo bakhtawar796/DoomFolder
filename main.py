@@ -1,8 +1,4 @@
-import os
-from pathlib import Path
+from ui.menu import main_menu
 
-print("Environment Ready!")
-print("Current Folder:")
-print(os.getcwd())
-
-folder = Path(".")
+if __name__ == "__main__":
+    main_menu()
