@@ -62,7 +62,11 @@ def find_empty_folders(folder_path):
     empty_folders = []
 
     for folder in Path(folder_path).rglob("*"):
-        if folder.is_dir() and not any(folder.iterdir()):
-            empty_folders.append(folder)
+        if folder.is_dir():
+            try:
+                if not any(folder.iterdir()):
+                    empty_folders.append(folder)
+            except PermissionError:
+                continue
 
     return empty_folders
